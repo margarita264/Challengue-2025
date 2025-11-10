@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- ========================================================= -->
+    <!--      CREACIÓN DE BASE DE DATOS (opcional, según uso)      -->
+    <!-- ========================================================= -->
+    <changeSet id="1-create-database-challegecoreuser" author="tu_nombre">
+        <comment>Crea la base de datos challegecoreuser si no existe</comment>
+        <sql>
+            CREATE DATABASE IF NOT EXISTS challegecoreuser;
+        </sql>
+    </changeSet>
+
+    <!-- ========================================================= -->
+    <!--            CREACIÓN DE TABLA CUSTOMERS                    -->
+    <!-- ========================================================= -->
+    <changeSet id="2-create-table-customers" author="tu_nombre">
+        <createTable tableName="customers">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="last_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="date_birth" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="cuit" type="VARCHAR(13)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="address" type="VARCHAR(255)"/>
+
+            <column name="cell_phone" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="created_at" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
